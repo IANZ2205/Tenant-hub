@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Property Gallery - TenantHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+  <style>
+    :root {
+      --primary: #6d4c41;
+      --secondary: #8d6e63;
+      --background: #f9f0e8;
+      --card: #ffffff;
+      --muted: #8d6e63;
+      --border: #d8c3a5;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--background);
+      color: #5d4037;
+      line-height: 1.6;
+    }
+
+    /* HEADER (copied from index.php) */
+    .header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        padding: 18px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .header h1 { font-size: 1.5rem; font-weight: 600; margin: 0; }
+    .header .auth-links { display: flex; gap: 10px; align-items: center; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(109,76,65,0.1), var(--background), rgba(141,110,99,0.1));
+      padding: 80px 20px;
+      text-align: center;
+      padding-top: 120px;
+    }
+    .hero h1 {
+      font-size: 3rem; font-weight: 700; margin-bottom: 16px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.2rem; color: var(--muted); max-width: 700px; margin: 0 auto 32px;
+    }
+
+    /* Smart Property Listings Cards - EXACTLY LIKE index.php */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .property-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px var(--shadow);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .property-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    .img-wrapper {
+      height: 200px;
+      overflow: hidden;
+      background: #f0e6d8;
+    }
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .property-card:hover .img-wrapper img {
+      transform: scale(1.1);
+    }
+    .info {
+      padding: 20px;
+    }
+    .title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #5d4037;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .back-btn {
+      display: block;
+      width: fit-content;
+      margin: 40px auto;
+      padding: 14px 36px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+    .back-btn:hover {
+      background: #a1887f;
+      transform: translateY(-3px);
+    }
+
+    /* unified top-nav styles (same as other pages) */
+    .header h1 { font-size: 1.5rem; font-weight: 600; margin: 0; }
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        .btn-primary:hover { background: #a1887f; transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+        /* replace/append these styles for a centered, consistent nav */
+        .top-nav {
+            display: flex;
+            gap: 12px;
+            margin: 0 auto;
+            align-items: center;
+            justify-content: center;
+        }
+        .top-nav .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease, background .18s ease;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: transparent;
+            font-size: 0.95rem;
+        }
+        .top-nav .nav-btn.primary { background: var(--secondary); color: white; border-color: rgba(255,255,255,0.12); }
+        .top-nav .nav-btn.ghost { background: transparent; color: white; border-color: rgba(255,255,255,0.12); }
+        .top-nav .nav-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); opacity:0.98; }
+
+        /* improved auth link styles (Login / Sign Up) */
+        .header .auth-links {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .header .auth-links .nav-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            box-shadow: none;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        }
+        .header .auth-links .nav-btn.ghost {
+            background: transparent;
+            color: rgba(255,255,255,0.95);
+            border-color: rgba(255,255,255,0.16);
+        }
+        .header .auth-links .nav-btn.primary {
+            background: #fff;
+            color: var(--primary);
+            border-color: transparent;
+            box-shadow: 0 8px 24px rgba(109,76,65,0.12);
+        }
+        .header .auth-links .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 36px rgba(13,12,11,0.10);
+            background: rgba(255,255,255,0.9);
+        }
+        .header .auth-links .nav-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(141,110,99,0.14);
+        }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.3rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<!-- HEADER -->
+<div class="header">
+    <h1>TenantHub</h1>
+
+    <nav class="top-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.php" class="nav-btn ghost">Home</a>
+        <a href="about.html" class="nav-btn ghost">About Us</a>
+        <a href="gallery.html" class="nav-btn primary">Gallery</a>
+        <a href="contact.php" class="nav-btn ghost">Contact Us</a>
+    </nav>
+
+    <div class="auth-links">
+        <a href="login.php" class="nav-btn ghost">Login</a>
+        <a href="register.php" class="nav-btn primary">Sign Up</a>
+    </div>
+</div>
+
+  <!-- Hero Section - Matches index.php -->
+  <section class="hero">
+    <div class="container">
+      <h1>Property Gallery</h1>
+      <p>Explore our collection of modern apartments and houses available for rent in Kampala.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="grid" id="gallery">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <a href="index.php" class="back-btn">Back to Home</a>
+  </div>
+
+  <script>
+    // === PROPERTY DATA - DESCRIBING TYPES OF HOUSES ===
+    const properties = [
+      {
+        title: "Luxury Penthouse in Kololo",
+        image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        location: "Kololo, Kampala",
+        price: 6800000
+      },
+      {
+        title: "Modern 2-Bedroom Apartment",
+        image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        location: "Nakasero, Kampala",
+        price: 2800000
+      },
+      {
+        title: "Spacious Family House",
+        image: "https://images.unsplash.com/photo-1570129477492-45c003edd367?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        location: "Muyenga, Kampala",
+        price: 5200000
+      },
+      {
+        title: "Cozy Studio for Young Professionals",
+        image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        location: "Ntinda, Kampala",
+        price: 1500000
+      },
+      {
+        title: "Executive 3-Bedroom in Bugolobi",
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        location: "Bugolobi, Kampala",
+        price: 4500000
+      },
+      {
+        title: "Budget-Friendly 1-Bedroom",
+        image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        location: "Kisaasi, Kampala",
+        price: 900000
+      }
+    ];
+
+    // === INJECT CARDS - SAME AS index.php ===
+    const gallery = document.getElementById('gallery');
+    properties.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      card.innerHTML = `
+        <div class="img-wrapper">
+          <img src="${p.image}" alt="${p.title}" 
+               onerror="this.src='https://via.placeholder.com/400x300/6d4c41/ffffff?text=No+Image'">
+        </div>
+        <div class="info">
+          <div class="title">${p.title}</div>
+          <div class="location">
+            <i data-lucide="map-pin"></i> ${p.location}
+          </div>
+          <div class="price">UGX ${p.price.toLocaleString()}/month</div>
+        </div>
+      `;
+      gallery.appendChild(card);
+    });
+
+    lucide.createIcons();
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</body>
+</html>
